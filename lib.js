@@ -14,17 +14,13 @@ app.ucfirst=function(string){  return string.charAt(0).toUpperCase() + string.sl
 app.isAlpha=function(star){  var regEx = /^[a-zA-Z0-9]+$/;  return str.match(regEx); } 
 
 app.arrArrange=function(arrV,arrI){
-  var arrNew=[]; if(typeof arrV=='String') arrNew='';
+  var arrNew=[]; if(typeof arrV=='string') arrNew='';
   //for(var i=0;i<arrI.length;i++){    arrNew.push(arrV[arrI[i]]);    }
   for(var i=0;i<arrI.length;i++){    arrNew[i]=arrV[arrI[i]];    }
   return arrNew;
 }
 app.pad2=function(n) {return (n<10?'0':'')+n;}
 app.calcLabel=function(Label,strName){ var strLabel=ucfirst(strName); if(strName in Label) strLabel=Label[strName]; return strLabel;}
-
-app.urldecode=function(url) {
-  return decodeURIComponent(url.replace(/\+/g, ' '));
-}
 
 
 //extractLoc=function(obj,strObjName){   // Ex: eval(extractLoc(objMy,'objMy'));
@@ -213,7 +209,7 @@ app.genRandomString=function(len) {
 app.isNumber=function(n) { return !isNaN(parseFloat(n)) && isFinite(n);}
 app.sign=function(val){if(val<0) return -1; else if(val>0) return 1; else return 0;}
 
-app.bound=function(value, opt_min, opt_max) {
+app.clamp=function(value, opt_min, opt_max) {
   if (opt_min != null) value = Math.max(value, opt_min);
   if (opt_max != null) value = Math.min(value, opt_max);
   return value;
@@ -280,11 +276,6 @@ app.blobToBase64=function(blob) {
   });
 }
 
-app.parseQS2=function(qs){
-  var objQS={}, objTmp=new URLSearchParams(qs);
-  for(const [name, value] of objTmp) {  objQS[name]=value;  }
-  return objQS;
-}
 
 //
 // Escaping data
@@ -325,14 +316,18 @@ app.createUriRedirCodeDeny=function(uriIn,strStateVar){
   return uriIn+'?'+['state='+strStateVar, 'error=access_denied'].join('&');
 }
 
-app.parseQS=function(str){
-  var params = {},      regex = /([^&=]+)=([^&]*)/g, m;
-  while (m = regex.exec(str)) {
-    params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
-  }
-  return params;
-}
+//
+// Data Formatting
+//
 
+app.decodeQueryParam=function(p) {
+  return decodeURIComponent(p.replace(/\+/g, " "));
+}
+app.parseQS=function(qs){
+  var objQS={}, objTmp=new URLSearchParams(qs);
+  for(const [name, value] of objTmp) {  objQS[name]=value;  }
+  return objQS;
+}
 
 
 
